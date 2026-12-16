@@ -85,8 +85,87 @@ $$\min Z_{\text{PL}} = \sum_{j \in J}\sum_{d \in D}\sum_{r \in \mathcal{M}_j} c_
 
 ---
 
-## 5. Como Executar
+## 5. Resultados Obtidos e Análise do Experimento
 
-### 5.1 Instalação das dependências
+### 5.1 Resumo Executivo (Cenário Base — C1)
+* **Custo Semanal Ótimo ($Z_{\text{PL}}^*$):** **R$ 88,97** (~R$ 12,71/dia).
+* **Refeições de Emergência (RU/Cantina):** **0,0** (toda a demanda foi suprida pelas marmitas e preparo fresco).
+* **Uso da Geladeira:** **3.300,0 g** (100% da capacidade de 3,3 L) tanto no lote de Domingo quanto no lote de Quarta-feira.
+* **Desperdício / Sobra ($w_j^{\text{sob}}$):** **0,0 g**.
+
+### 5.2 Resumo Nutricional Diário (`outputs/resumo_diario.csv`)
+
+| Dia | Regime | Energia (kcal) | Proteína (g) | Carboidrato (g) | Gordura (g) | Fibras (g) | Sódio (mg) | Gord. Sat. (g) | Água Total (mL) | Água Livre (L) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Segunda** | Treino | 2.821,2 | 135,0 | 450,0 | 55,0 | 52,1 | 334,7 | 13,1 | 3.000,0 | 2,40 |
+| **Terça** | Treino | 2.825,7 | 135,0 | 450,0 | 55,0 | 49,2 | 352,7 | 13,3 | 3.000,0 | 2,38 |
+| **Quarta** | Treino | 2.835,2 | 135,0 | 450,0 | 55,0 | 43,0 | 391,5 | 13,8 | 3.000,0 | 2,36 |
+| **Quinta** | Descanso | 2.361,9 | 135,0 | 320,0 | 60,0 | 34,8 | 441,0 | 15,5 | 3.000,0 | 2,32 |
+| **Sexta** | Treino | 2.827,5 | 135,0 | 450,0 | 55,0 | 48,0 | 360,1 | 13,4 | 3.000,0 | 2,38 |
+| **Sábado** | Treino | 2.821,2 | 135,0 | 450,0 | 55,0 | 52,1 | 334,7 | 13,1 | 3.000,0 | 2,40 |
+| **Domingo** | Descanso | 2.354,1 | 135,0 | 320,0 | 60,0 | 39,9 | 409,5 | 15,1 | 3.000,0 | 2,35 |
+
+### 5.3 Análise Paramétrica de Cenários (`outputs/cenarios_parametricos.csv`)
+
+| Cenário | Status | Custo Semanal (R$) | Geladeira Dom (g) | Geladeira Qua (g) | Emergências |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **C1: Semana Normal** | Optimal | 88,97 | 3.300,0 | 3.300,0 | 0,0 |
+| **C2: Provas/AF (sem lote Qua)** | Optimal | 138,42 | 3.300,0 | 0,0 | 5,19 |
+| **C3: Alta +20% Frango/Ovo** | Optimal | 98,95 | 3.300,0 | 3.300,0 | 0,0 |
+| **C4: Com Creatina Diária** | Optimal | 92,47 | 3.300,0 | 3.300,0 | 0,0 |
+| **C5: Proteína ≥ 150 g/dia** | Optimal | 100,57 | 3.300,0 | 3.300,0 | 0,0 |
+| **C6: Teto Orçamento R$ 85,00** | Infeasible | — | — | — | — |
+| **C7: Geladeira 4,5 L** | Optimal | 87,58 | 3.811,2 | 3.680,3 | 0,0 |
+
+---
+
+## 6. Figuras Geradas
+
+### Estrutura da Matriz Tecnológica Esparsa
+Visualização dos 4.896 elementos não-nulos na matriz $A \in \mathbb{R}^{232 \times 398}$ (densidade de 5,30%), evidenciando os blocos diários acoplados pelo preparo em lote e geladeira.
+![Matriz Esparsa](figures/fig1_matriz_esparsa.png)
+
+### Cardápio e Ciclagem de Macronutrientes
+Distribuição diária de calorias e macronutrientes respeitando a alternância entre dias de treino e descanso.
+![Cardápio e Macros](figures/fig2_cardapio_macros.png)
+
+### Variáveis Duais (Preços-Sombra) e Custos Reduzidos
+Análise de pós-otimização mostrando o impacto marginal das restrições ativas (como proteína mínima e capacidade da geladeira) e o quanto alimentos fora da base precisariam baratear para entrar na solução ótima.
+![Duais e Custos Reduzidos](figures/fig3_duais_e_custos_reduzidos.png)
+
+### Curvas de Análise de Sensibilidade
+Variação do custo semanal ótimo em função de alterações nos parâmetros críticos do modelo.
+![Curvas de Sensibilidade](figures/fig4_sensibilidade_curvas.png)
+
+### Comparação de Cenários Paramétricos (C1–C7)
+Impacto financeiro e logístico das variações de rotina (semana de provas, inflação de proteínas, suplementação, meta proteica e expansão de geladeira).
+![Cenários Paramétricos](figures/fig5_cenarios_parametricos.png)
+
+---
+
+## 7. Como Executar
+
+O projeto utiliza `uv` para gerenciamento de dependências e ambiente virtual (`pyproject.toml` e `uv.lock`).
+
 ```bash
-pip install -r requirements.txt
+# Executar o modelo completo, análises e geração de gráficos
+uv run main.py
+```
+
+Alternativamente, utilizando `pip` em um ambiente virtual padrão:
+```bash
+pip install scipy numpy pandas matplotlib
+python main.py
+```
+
+---
+
+## 8. Estrutura do Repositório
+
+* `main.py` — Script principal que resolve o modelo, executa os cenários e gera os gráficos/CSVs.
+* `src/dados.py` — Base nutricional (TACO/TBCA), preços em Redenção-CE, fatores de cocção e metas.
+* `src/modelo_pl.py` — Formulação do problema de Programação Linear (via `scipy.optimize.linprog` / HiGHS).
+* `src/analises_e_graficos.py` — Pós-otimização (duais, custos reduzidos), cenários paramétricos e plots.
+* `outputs/` — Arquivos gerados (`modelo_dieta.lp`, `resumo_diario.csv`, `cenarios_parametricos.csv`, soluções brutas).
+* `figures/` — Gráficos em alta resolução (`fig1` a `fig5`).
+* `slides/` — Apresentação do seminário em LaTeX (`main.tex`) e PDF compilado.
