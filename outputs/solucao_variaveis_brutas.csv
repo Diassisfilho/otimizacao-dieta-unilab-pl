@@ -1,0 +1,399 @@
+variavel,valor_otimo,custo_objetivo_c,custo_reduzido_dj,lb,ub,status_simplex
+agua_d0,2.395808,0.05,-0.0,0,10.0,BASICA
+agua_d1,2.383013,0.05,-0.0,0,10.0,BASICA
+agua_d2,2.3555,0.05,-0.0,0,10.0,BASICA
+agua_d3,2.323897,0.05,-0.0,0,10.0,BASICA
+agua_d4,2.377754,0.05,-0.0,0,10.0,BASICA
+agua_d5,2.395808,0.05,-0.0,0,10.0,BASICA
+agua_d6,2.34627,0.05,-0.0,0,10.0,BASICA
+caf_d0,0.0,0.35,0.35,0,1.0,NAO-BASICA
+caf_d1,0.0,0.35,0.35,0,1.0,NAO-BASICA
+caf_d2,0.0,0.35,0.35,0,1.0,NAO-BASICA
+caf_d3,0.0,0.35,0.35,0,1.0,NAO-BASICA
+caf_d4,0.0,0.35,0.35,0,1.0,NAO-BASICA
+caf_d5,0.0,0.35,0.35,0,1.0,NAO-BASICA
+caf_d6,0.0,0.35,0.35,0,1.0,NAO-BASICA
+crea_d0,0.0,0.5,0.5,0,1.0,NAO-BASICA
+crea_d1,0.0,0.5,0.5,0,1.0,NAO-BASICA
+crea_d2,0.0,0.5,0.5,0,1.0,NAO-BASICA
+crea_d3,0.0,0.5,0.5,0,1.0,NAO-BASICA
+crea_d4,0.0,0.5,0.5,0,1.0,NAO-BASICA
+crea_d5,0.0,0.5,0.5,0,1.0,NAO-BASICA
+crea_d6,0.0,0.5,0.5,0,1.0,NAO-BASICA
+emerg_d0,0.0,13.5,7.928234,0,2.0,NAO-BASICA
+emerg_d1,0.0,13.5,7.928234,0,2.0,NAO-BASICA
+emerg_d2,0.0,13.5,7.928234,0,2.0,NAO-BASICA
+emerg_d3,0.0,13.5,7.928234,0,2.0,NAO-BASICA
+emerg_d4,0.0,13.5,7.928234,0,2.0,NAO-BASICA
+emerg_d5,0.0,13.5,7.928234,0,2.0,NAO-BASICA
+emerg_d6,0.0,13.5,8.864462,0,2.0,NAO-BASICA
+fdom_abobora,1.5,0.0,0.0,0,,BASICA
+fdom_arroz_bco,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_arroz_parb,1.308121,0.0,0.0,0,,BASICA
+fdom_batata_doce,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_beterraba,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_cenoura,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_feijao_mul,1.362626,0.0,0.0,0,,BASICA
+fdom_macarrao,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_macaxeira,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_patinho,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_peito_frango,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+fdom_sobrecoxa,4.773301,0.0,0.0,0,,BASICA
+pdom_abobora,4.5,0.0,0.0,0,,BASICA
+pdom_arroz_bco,0.0,0.0,-0.0,0,,NAO-BASICA (dj=0)
+pdom_arroz_parb,4.00488,0.0,-0.0,0,,BASICA
+pdom_batata_doce,0.0,0.0,0.168842,0,,NAO-BASICA
+pdom_beterraba,0.0,0.0,0.103446,0,,NAO-BASICA
+pdom_cenoura,0.0,0.0,0.122247,0,,NAO-BASICA
+pdom_feijao_mul,4.17175,0.0,-0.0,0,,BASICA
+pdom_macarrao,0.0,0.0,0.412725,0,,NAO-BASICA
+pdom_macaxeira,0.0,0.0,0.168842,0,,NAO-BASICA
+pdom_patinho,0.0,0.0,0.135074,0,,NAO-BASICA
+pdom_peito_frango,0.0,0.0,0.140702,0,,NAO-BASICA
+pdom_sobrecoxa,12.2008,0.0,0.0,0,,BASICA
+pqua_abobora,4.5,0.0,0.0,0,,BASICA
+pqua_arroz_bco,0.0,0.0,0.0,0,,NAO-BASICA (dj=0)
+pqua_arroz_parb,3.886769,0.0,0.0,0,,BASICA
+pqua_batata_doce,0.0,0.0,0.168842,0,,NAO-BASICA
+pqua_beterraba,0.0,0.0,0.103446,0,,NAO-BASICA
+pqua_cenoura,0.0,0.0,0.122247,0,,NAO-BASICA
+pqua_feijao_mul,4.048717,0.0,-0.0,0,,BASICA
+pqua_macarrao,0.0,0.0,0.412725,0,,NAO-BASICA
+pqua_macaxeira,0.0,0.0,0.168842,0,,NAO-BASICA
+pqua_patinho,0.0,0.0,0.135074,0,,NAO-BASICA
+pqua_peito_frango,0.0,0.0,0.140702,0,,NAO-BASICA
+pqua_sobrecoxa,12.98821,0.0,0.0,0,,BASICA
+wsob_abobora,0.0,0.45,0.45,0,,NAO-BASICA
+wsob_arroz_bco,0.0,0.6,0.6,0,,NAO-BASICA
+wsob_arroz_parb,0.0,0.64,0.64,0,,NAO-BASICA
+wsob_batata_doce,0.0,0.48,0.48,0,,NAO-BASICA
+wsob_beterraba,0.0,0.55,0.55,0,,NAO-BASICA
+wsob_cenoura,0.0,0.52,0.52,0,,NAO-BASICA
+wsob_feijao_mul,0.0,0.88,0.88,0,,NAO-BASICA
+wsob_macarrao,0.0,0.8,0.8,0,,NAO-BASICA
+wsob_macaxeira,0.0,0.5,0.5,0,,NAO-BASICA
+wsob_patinho,0.0,3.95,3.95,0,,NAO-BASICA
+wsob_peito_frango,0.0,2.35,2.35,0,,NAO-BASICA
+wsob_sobrecoxa,0.0,1.85,1.85,0,,NAO-BASICA
+x_abobora_d0_almoco,1.5,0.45,0.0,0,,BASICA
+x_abobora_d0_jantar,0.0,0.45,0.0,0,,NAO-BASICA (dj=0)
+x_abobora_d1_almoco,0.0,0.45,0.0,0,,NAO-BASICA (dj=0)
+x_abobora_d1_jantar,1.5,0.45,0.0,0,,BASICA
+x_abobora_d2_almoco,1.5,0.45,0.0,0,,BASICA
+x_abobora_d2_jantar,0.0,0.45,0.0,0,,NAO-BASICA (dj=0)
+x_abobora_d3_almoco,0.0,0.45,0.0,0,,NAO-BASICA (dj=0)
+x_abobora_d3_jantar,1.5,0.45,0.0,0,,BASICA
+x_abobora_d4_almoco,1.5,0.45,0.0,0,,BASICA
+x_abobora_d4_jantar,0.0,0.45,0.0,0,,NAO-BASICA (dj=0)
+x_abobora_d5_almoco,1.223281,0.45,-0.0,0,,BASICA
+x_abobora_d5_jantar,0.276719,0.45,-0.0,0,,BASICA
+x_abobora_d6_almoco,0.0,0.45,0.0,0,,NAO-BASICA (dj=0)
+x_abobora_d6_jantar,1.5,0.45,0.0,0,,BASICA
+x_acerola_d0_cafe,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d0_lanche,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d1_cafe,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d1_lanche,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d2_cafe,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d2_lanche,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d3_cafe,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d3_lanche,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d4_cafe,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d4_lanche,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d5_cafe,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d5_lanche,0.0,0.85,0.34253,0,,NAO-BASICA
+x_acerola_d6_cafe,0.0,0.85,0.340404,0,,NAO-BASICA
+x_acerola_d6_lanche,0.0,0.85,0.340404,0,,NAO-BASICA
+x_alface_d0_almoco,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d0_jantar,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d1_almoco,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d1_jantar,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d2_almoco,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d2_jantar,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d3_almoco,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d3_jantar,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d4_almoco,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d4_jantar,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d5_almoco,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d5_jantar,0.0,0.95,0.318125,0,,NAO-BASICA
+x_alface_d6_almoco,0.0,0.95,0.447359,0,,NAO-BASICA
+x_alface_d6_jantar,0.0,0.95,0.447359,0,,NAO-BASICA
+x_arroz_bco_d0_almoco,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d0_jantar,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d1_almoco,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d1_jantar,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d2_almoco,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d2_jantar,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d3_almoco,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d3_jantar,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d4_almoco,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d4_jantar,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d5_almoco,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d5_jantar,0.0,0.6,0.033359,0,,NAO-BASICA
+x_arroz_bco_d6_almoco,0.0,0.6,0.03763,0,,NAO-BASICA
+x_arroz_bco_d6_jantar,0.0,0.6,0.03763,0,,NAO-BASICA
+x_arroz_parb_d0_almoco,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_arroz_parb_d0_jantar,1.656465,0.64,0.0,0,,BASICA
+x_arroz_parb_d1_almoco,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_arroz_parb_d1_jantar,1.424069,0.64,0.0,0,,BASICA
+x_arroz_parb_d2_almoco,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_arroz_parb_d2_jantar,0.924347,0.64,0.0,0,,BASICA
+x_arroz_parb_d3_almoco,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_arroz_parb_d3_jantar,0.901747,0.64,0.0,0,,BASICA
+x_arroz_parb_d4_almoco,1.328557,0.64,0.0,0,,BASICA
+x_arroz_parb_d4_jantar,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_arroz_parb_d5_almoco,1.656465,0.64,0.0,0,,BASICA
+x_arroz_parb_d5_jantar,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_arroz_parb_d6_almoco,1.308121,0.64,0.0,0,,BASICA
+x_arroz_parb_d6_jantar,0.0,0.64,0.0,0,,NAO-BASICA (dj=0)
+x_aveia_d0_cafe,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d0_lanche,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d1_cafe,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d1_lanche,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d2_cafe,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d2_lanche,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d3_cafe,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d3_lanche,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d4_cafe,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d4_lanche,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d5_cafe,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d5_lanche,0.0,1.4,0.109064,0,1.0,NAO-BASICA
+x_aveia_d6_cafe,0.0,1.4,0.056255,0,1.0,NAO-BASICA
+x_aveia_d6_lanche,0.0,1.4,0.056255,0,1.0,NAO-BASICA
+x_banana_d0_cafe,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d0_lanche,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d1_cafe,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d1_lanche,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d2_cafe,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d2_lanche,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d3_cafe,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d3_lanche,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d4_cafe,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d4_lanche,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d5_cafe,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d5_lanche,0.0,0.58,0.109079,0,,NAO-BASICA
+x_banana_d6_cafe,0.0,0.58,0.118437,0,,NAO-BASICA
+x_banana_d6_lanche,0.0,0.58,0.118437,0,,NAO-BASICA
+x_batata_doce_d0_almoco,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d0_jantar,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d1_almoco,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d1_jantar,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d2_almoco,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d2_jantar,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d3_almoco,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d3_jantar,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d4_almoco,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d4_jantar,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d5_almoco,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d5_jantar,0.0,0.48,0.4573,0,,NAO-BASICA
+x_batata_doce_d6_almoco,0.0,0.48,0.609765,0,,NAO-BASICA
+x_batata_doce_d6_jantar,0.0,0.48,0.609765,0,,NAO-BASICA
+x_beterraba_d0_almoco,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d0_jantar,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d1_almoco,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d1_jantar,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d2_almoco,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d2_jantar,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d3_almoco,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d3_jantar,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d4_almoco,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d4_jantar,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d5_almoco,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d5_jantar,0.0,0.55,-0.0,0,,NAO-BASICA (dj=0)
+x_beterraba_d6_almoco,0.0,0.55,0.109268,0,,NAO-BASICA
+x_beterraba_d6_jantar,0.0,0.55,0.109268,0,,NAO-BASICA
+x_cenoura_d0_almoco,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d0_jantar,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d1_almoco,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d1_jantar,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d2_almoco,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d2_jantar,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d3_almoco,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d3_jantar,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d4_almoco,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d4_jantar,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d5_almoco,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d5_jantar,0.0,0.52,-0.0,0,,NAO-BASICA (dj=0)
+x_cenoura_d6_almoco,0.0,0.52,0.106142,0,,NAO-BASICA
+x_cenoura_d6_jantar,0.0,0.52,0.106142,0,,NAO-BASICA
+x_cuscuz_d0_cafe,1.997168,0.46,0.0,0,,BASICA
+x_cuscuz_d0_jantar,0.0,0.46,0.0,0,,NAO-BASICA (dj=0)
+x_cuscuz_d0_lanche,0.368056,0.46,0.0,0,,BASICA
+x_cuscuz_d1_cafe,2.411214,0.46,0.0,0,,BASICA
+x_cuscuz_d1_jantar,0.0,0.46,0.0,0,,NAO-BASICA (dj=0)
+x_cuscuz_d1_lanche,0.368056,0.46,0.0,0,,BASICA
+x_cuscuz_d2_cafe,0.972222,0.46,-0.0,0,,BASICA
+x_cuscuz_d2_jantar,2.329319,0.46,-0.0,0,,BASICA
+x_cuscuz_d2_lanche,0.368056,0.46,-0.0,0,,BASICA
+x_cuscuz_d3_cafe,1.508736,0.46,-0.0,0,,BASICA
+x_cuscuz_d3_jantar,0.0,0.46,-0.0,0,,NAO-BASICA (dj=0)
+x_cuscuz_d3_lanche,0.555556,0.46,-0.0,0,,BASICA
+x_cuscuz_d4_cafe,0.784722,0.46,0.0,0,,BASICA
+x_cuscuz_d4_jantar,0.0,0.46,0.0,0,,NAO-BASICA (dj=0)
+x_cuscuz_d4_lanche,2.164716,0.46,0.0,0,,BASICA
+x_cuscuz_d5_cafe,0.972222,0.46,0.0,0,,BASICA
+x_cuscuz_d5_jantar,0.0,0.46,0.0,0,,NAO-BASICA (dj=0)
+x_cuscuz_d5_lanche,1.393001,0.46,0.0,0,,BASICA
+x_cuscuz_d6_cafe,0.972222,0.46,0.0,0,,BASICA
+x_cuscuz_d6_jantar,0.0,0.46,0.456365,0,,NAO-BASICA
+x_cuscuz_d6_lanche,0.368056,0.46,0.0,0,,BASICA
+x_feijao_mul_d0_almoco,0.6225,0.88,-0.0,0,,BASICA
+x_feijao_mul_d0_jantar,1.102984,0.88,-0.0,0,,BASICA
+x_feijao_mul_d1_almoco,1.483405,0.88,0.0,0,,BASICA
+x_feijao_mul_d1_jantar,0.0,0.88,0.0,0,,NAO-BASICA (dj=0)
+x_feijao_mul_d2_almoco,0.962861,0.88,-0.0,0,,BASICA
+x_feijao_mul_d2_jantar,0.0,0.88,-0.0,0,,NAO-BASICA (dj=0)
+x_feijao_mul_d3_almoco,0.75,0.88,-0.0,0,,BASICA
+x_feijao_mul_d3_jantar,0.18932,0.88,-0.0,0,,BASICA
+x_feijao_mul_d4_almoco,0.0,0.88,0.0,0,,NAO-BASICA (dj=0)
+x_feijao_mul_d4_jantar,1.383913,0.88,0.0,0,,BASICA
+x_feijao_mul_d5_almoco,0.0,0.88,-0.0,0,,NAO-BASICA (dj=0)
+x_feijao_mul_d5_jantar,1.725484,0.88,-0.0,0,,BASICA
+x_feijao_mul_d6_almoco,1.362626,0.88,0.0,0,,BASICA
+x_feijao_mul_d6_jantar,0.0,0.88,0.0,0,,NAO-BASICA (dj=0)
+x_goiaba_d0_cafe,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d0_lanche,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d1_cafe,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d1_lanche,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d2_cafe,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d2_lanche,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d3_cafe,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d3_lanche,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d4_cafe,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d4_lanche,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d5_cafe,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d5_lanche,0.0,0.68,0.170979,0,,NAO-BASICA
+x_goiaba_d6_cafe,0.0,0.68,0.169021,0,,NAO-BASICA
+x_goiaba_d6_lanche,0.0,0.68,0.169021,0,,NAO-BASICA
+x_macarrao_d0_almoco,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d0_jantar,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d1_almoco,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d1_jantar,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d2_almoco,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d2_jantar,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d3_almoco,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d3_jantar,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d4_almoco,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d4_jantar,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d5_almoco,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d5_jantar,0.0,0.8,0.014976,0,,NAO-BASICA
+x_macarrao_d6_almoco,0.0,0.8,0.489782,0,,NAO-BASICA
+x_macarrao_d6_jantar,0.0,0.8,0.489782,0,,NAO-BASICA
+x_macaxeira_d0_almoco,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d0_jantar,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d1_almoco,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d1_jantar,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d2_almoco,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d2_jantar,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d3_almoco,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d3_jantar,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d4_almoco,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d4_jantar,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d5_almoco,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d5_jantar,0.0,0.5,0.531895,0,,NAO-BASICA
+x_macaxeira_d6_almoco,0.0,0.5,0.723066,0,,NAO-BASICA
+x_macaxeira_d6_jantar,0.0,0.5,0.723066,0,,NAO-BASICA
+x_mamao_d0_cafe,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d0_lanche,1.5,0.48,0.0,0,,BASICA
+x_mamao_d1_cafe,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d1_lanche,1.5,0.48,0.0,0,,BASICA
+x_mamao_d2_cafe,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d2_lanche,1.5,0.48,0.0,0,,BASICA
+x_mamao_d3_cafe,1.5,0.48,0.0,0,,BASICA
+x_mamao_d3_lanche,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d4_cafe,1.5,0.48,0.0,0,,BASICA
+x_mamao_d4_lanche,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d5_cafe,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d5_lanche,1.5,0.48,0.0,0,,BASICA
+x_mamao_d6_cafe,0.0,0.48,0.0,0,,NAO-BASICA (dj=0)
+x_mamao_d6_lanche,1.5,0.48,0.0,0,,BASICA
+x_oleo_d0_almoco,0.113444,0.95,0.0,0,,BASICA
+x_oleo_d0_jantar,0.0,0.95,0.0,0,,NAO-BASICA (dj=0)
+x_oleo_d1_almoco,0.0915,0.95,-0.0,0,,BASICA
+x_oleo_d1_jantar,0.0,0.95,-0.0,0,,NAO-BASICA (dj=0)
+x_oleo_d2_almoco,0.044315,0.95,0.0,0,,BASICA
+x_oleo_d2_jantar,0.0,0.95,0.0,0,,NAO-BASICA (dj=0)
+x_oleo_d3_almoco,0.051341,0.95,0.0,0,,BASICA
+x_oleo_d3_jantar,0.0,0.95,0.0,0,,NAO-BASICA (dj=0)
+x_oleo_d4_almoco,0.082482,0.95,-0.0,0,,BASICA
+x_oleo_d4_jantar,0.0,0.95,-0.0,0,,NAO-BASICA (dj=0)
+x_oleo_d5_almoco,0.0,0.95,0.0,0,,NAO-BASICA (dj=0)
+x_oleo_d5_jantar,0.113444,0.95,0.0,0,,BASICA
+x_oleo_d6_almoco,0.089712,0.95,-0.0,0,,BASICA
+x_oleo_d6_jantar,0.0,0.95,-0.0,0,,NAO-BASICA (dj=0)
+x_ovo_d0_cafe,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d0_jantar,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d0_lanche,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d1_cafe,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d1_jantar,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d1_lanche,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d2_cafe,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d2_jantar,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d2_lanche,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d3_cafe,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d3_jantar,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d3_lanche,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d4_cafe,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d4_jantar,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d4_lanche,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d5_cafe,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d5_jantar,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d5_lanche,0.0,1.6,0.118141,0,,NAO-BASICA
+x_ovo_d6_cafe,0.0,1.6,0.048851,0,,NAO-BASICA
+x_ovo_d6_jantar,0.0,1.6,0.23013,0,,NAO-BASICA
+x_ovo_d6_lanche,0.0,1.6,0.048851,0,,NAO-BASICA
+x_patinho_d0_almoco,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d0_jantar,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d1_almoco,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d1_jantar,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d2_almoco,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d2_jantar,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d3_almoco,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d3_jantar,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d4_almoco,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d4_jantar,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d5_almoco,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d5_jantar,0.0,3.95,1.565978,0,,NAO-BASICA
+x_patinho_d6_almoco,0.0,3.95,1.739456,0,,NAO-BASICA
+x_patinho_d6_jantar,0.0,3.95,1.739456,0,,NAO-BASICA
+x_peito_frango_d0_almoco,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d0_jantar,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d1_almoco,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d1_jantar,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d2_almoco,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d2_jantar,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d3_almoco,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d3_jantar,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d4_almoco,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d4_jantar,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d5_almoco,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d5_jantar,0.0,2.35,0.001673,0,,NAO-BASICA
+x_peito_frango_d6_almoco,0.0,2.35,0.173553,0,,NAO-BASICA
+x_peito_frango_d6_jantar,0.0,2.35,0.173553,0,,NAO-BASICA
+x_sobrecoxa_d0_almoco,1.136364,1.85,0.0,0,,BASICA
+x_sobrecoxa_d0_jantar,2.645101,1.85,0.0,0,,BASICA
+x_sobrecoxa_d1_almoco,1.136364,1.85,0.0,0,,BASICA
+x_sobrecoxa_d1_jantar,2.851449,1.85,0.0,0,,BASICA
+x_sobrecoxa_d2_almoco,1.136364,1.85,0.0,0,,BASICA
+x_sobrecoxa_d2_jantar,3.29516,1.85,0.0,0,,BASICA
+x_sobrecoxa_d3_almoco,1.136364,1.85,0.0,0,,BASICA
+x_sobrecoxa_d3_jantar,3.997763,1.85,0.0,0,,BASICA
+x_sobrecoxa_d4_almoco,4.072619,1.85,0.0,0,,BASICA
+x_sobrecoxa_d4_jantar,0.0,1.85,0.0,0,,NAO-BASICA (dj=0)
+x_sobrecoxa_d5_almoco,1.136364,1.85,-0.0,0,,BASICA
+x_sobrecoxa_d5_jantar,2.645101,1.85,-0.0,0,,BASICA
+x_sobrecoxa_d6_almoco,4.773301,1.85,0.0,0,,BASICA
+x_sobrecoxa_d6_jantar,0.0,1.85,0.0,0,,NAO-BASICA (dj=0)
+x_tomate_d0_almoco,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d0_jantar,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d1_almoco,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d1_jantar,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d2_almoco,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d2_jantar,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d3_almoco,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d3_jantar,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d4_almoco,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d4_jantar,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d5_almoco,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d5_jantar,0.0,0.68,0.114833,0,,NAO-BASICA
+x_tomate_d6_almoco,0.0,0.68,0.242797,0,,NAO-BASICA
+x_tomate_d6_jantar,0.0,0.68,0.242797,0,,NAO-BASICA

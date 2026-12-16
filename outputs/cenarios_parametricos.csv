@@ -1,0 +1,8 @@
+cenario,status,custo_sem_R$,gel_dom_g,gel_qua_g,emergencias
+C1: Semana Normal,Optimal,88.97,3300.0,3300.0,0.0
+C2: Provas/AF (sem lote Qua),Optimal,138.42,3300.0,0.0,5.19
+C3: Alta +20% Frango/Ovo,Optimal,98.95,3300.0,3300.0,0.0
+C4: Com Creatina Diária,Optimal,92.47,3300.0,3300.0,0.0
+C5: Proteína >= 150 g/dia,Optimal,100.57,3300.0,3300.0,0.0
+"C6: Teto Orçamento R$ 85,00",Infeasible,,,,
+"C7: Geladeira 4,5 L",Optimal,87.58,3811.2,3680.3,0.0

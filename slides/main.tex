@@ -1,0 +1,463 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% Tema e paleta acadêmica (Azul/Verde UNILAB)
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{UnilabBlue}{RGB}{11,79,108}
+\definecolor{UnilabGreen}{RGB}{24,116,80}
+\setbeamercolor{structure}{fg=UnilabBlue}
+\setbeamercolor{palette primary}{bg=UnilabBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=UnilabGreen,fg=white}
+\setbeamercolor{palette tertiary}{bg=UnilabBlue!85!black,fg=white}
+\setbeamercolor{frametitle}{bg=UnilabBlue,fg=white}
+\setbeamercolor{block title}{bg=UnilabBlue,fg=white}
+\setbeamercolor{block body}{bg=UnilabBlue!6!white}
+
+\title[Otimização de Dieta via PL]{Otimização do Planejamento Semanal de Dieta e Preparo de Marmitas via Programação Linear}
+\subtitle{Modelagem Matricial, Otimização via PuLP, Teoria da Dualidade e Análise de Sensibilidade}
+\author[Eng. da Computação — UNILAB]{Seminário de Métodos de Otimização \\ \small Discente: Fco. de Assis Barroso Sousa Filho \\ Docente: Prof. Jonas Costa Ferreira da Silva}
+\institute[UNILAB]{Universidade da Integração Internacional da Lusofonia Afro-Brasileira (UNILAB) \\ Campus das Auroras — Redenção-CE}
+\date{2026}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: CAPA
+% ==============================================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: CONTEXTO HISTÓRICO
+% ==============================================================================
+\begin{frame}{Contexto Histórico: O Nascimento da Programação Linear}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1945 — O Problema da Dieta de George Stigler}
+        \begin{itemize}
+          \item Objetivo: alimentar um homem moderadamente ativo ($\sim 70\text{ kg}$) ao menor custo anual (preços de 1939).
+          \item Requisitos: \textbf{9 nutrientes} essenciais dentre \textbf{77 alimentos}.
+          \item Sem algoritmo exato, usou \textbf{heurísticas manuais}: eliminou 62 itens por inspeção.
+          \item Resultado: \textbf{US\$ 39,93/ano} (farinha, leite evaporado, repolho, espinafre e feijão seco).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{1947 — Dantzig (Simplex) \& Jack Laderman}
+        \begin{itemize}
+          \item 1ª computação em larga escala da Programação Linear (\textbf{9 equações $\times$ 77 incógnitas}).
+          \item \textbf{9 operadores} com calculadoras mecânicas trabalharam \textbf{120 homens-dia}.
+          \item Ótimo exato: \textbf{US\$ 39,69/ano} (apenas 24 centavos abaixo de Stigler).
+          \item \textbf{Hoje (UNILAB):} 232 restrições $\times$ 398 variáveis resolvidas em \textbf{0,08 segundos}!
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: O PROBLEMA REAL
+% ==============================================================================
+\begin{frame}{O Problema Real: Rotina UNILAB, Ciclagem e Logística}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Perfil e Ciclagem Nutricional (7 Dias, 4 Refeições)}
+        \begin{itemize}
+          \item Estudante ($\sim 76\text{ kg}$), calistenia e corrida (4–6x/semana).
+          \item Objetivo: \textbf{déficit de gordura com ganho de força e massa muscular}.
+          \item \textbf{Treino Intenso (Seg, Ter, Qua, Sex, Sáb):} $2.750\text{--}3.000\text{ kcal}$ | Carb: $360\text{--}450\text{ g}$ | Gord: $55\text{--}75\text{ g}$.
+          \item \textbf{Descanso (Qui e Dom):} $2.250\text{--}2.500\text{ kcal}$ | Carb: $250\text{--}320\text{ g}$ | Gord: $60\text{--}80\text{ g}$.
+          \item \textbf{Proteína estável:} $135\text{--}165\text{ g/dia}$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Restrições Logísticas Reais}
+        \begin{itemize}
+          \item Preparo em lote apenas no \textbf{Domingo} e \textbf{Quarta-feira}.
+          \item Pote térmico almoço: \textbf{1,5 L} ($\le 1.500\text{ g}$ coz.).
+          \item Tupperware jantar: \textbf{1,8 L} ($\le 1.800\text{ g}$ coz.).
+          \item Espaço livre na geladeira: \textbf{3,3 L} ($\le 3.300\text{ g}$ coz.).
+          \item Domingo em casa permite preparo fresco sem ocupar potes refrigerados.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: BASE NUTRICIONAL TACO/TBCA
+% ==============================================================================
+\begin{frame}{Base Nutricional: TACO/TBCA, Base Crua e Fator de Cocção}
+  \begin{block}{O que são TACO e TBCA?}
+    \begin{itemize}
+      \item \textbf{TACO:} Tabela Brasileira de Composição de Alimentos (NEPA/UNICAMP) — referência analítica por $100\text{ g}$.
+      \item \textbf{TBCA:} Tabela Brasileira de Composição de Alimentos (USP / Rede Brasilfoods) — complemento nutricional.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Modelagem na Base Crua e Fator de Cocção ($\text{FC}_j$)}
+    \begin{itemize}
+      \item Todos os coeficientes nutricionais e preços $c_j$ são modelados na \textbf{base crua (peso de compra)}.
+      \item $\text{FC}_j = \frac{\text{massa cozida}}{\text{massa crua}}$ corrige ganho ou perda de água exclusivamente para: \textbf{volume dos potes, lotação da geladeira e razão feijão/arroz}.
+      \item Exemplos: Arroz ($\text{FC}=2{,}50$), Feijão ($\text{FC}=2{,}40$), Frango ($\text{FC}=0{,}75$), Abóbora ($\text{FC}=0{,}85$).
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: CONJUNTOS E ÍNDICES
+% ==============================================================================
+\begin{frame}{Formulação Matemática: Conjuntos e Índices}
+  \begin{itemize}
+    \item \textbf{Dias da semana:} $D = \{0, 1, 2, 3, 4, 5, 6\}$ (Seg a Dom), particionado em:
+      \begin{itemize}
+        \item $D_{\text{treino}} = \{0, 1, 2, 4, 5\}$ e $D_{\text{desc}} = \{3, 6\}$;
+        \item Janelas de validade do lote: $D_1 = \{0, 1, 2\}$ (Dom $\to$ Seg–Qua) e $D_2 = \{3, 4, 5\}$ (Qua $\to$ Qui–Sáb).
+      \end{itemize}
+    \item \textbf{Refeições:} $R = \{\text{cafe}, \text{almoco}, \text{lanche}, \text{jantar}\}$.
+    \item \textbf{Alimentos Candidatos ($J$, $|J|=22$, excluindo fígado, sardinha e soja):}
+      \begin{itemize}
+        \item $J_{\text{carb}}$ (8): arroz branco, arroz parboilizado, feijão mulatinho, macarrão, batata-doce, macaxeira, cuscuz, aveia;
+        \item $J_{\text{prot}}$ (4): peito de frango, sobrecoxa, patinho moído, ovo inteiro;
+        \item $J_{\text{gord}}$ (1): óleo de soja | $J_{\text{fruta}}$ (4): banana, mamão, goiaba, acerola | $J_{\text{veg}}$ (5): cenoura, beterraba, tomate, abóbora, alface.
+      \end{itemize}
+    \item \textbf{Subconjuntos Estruturais:} $J_{\text{lote}} \subset J$ (cozinháveis em lote) e $\mathcal{M}_j \subseteq R$ (elegibilidade gastronômica por refeição).
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: PARÂMETROS DETERMINÍSTICOS
+% ==============================================================================
+\begin{frame}{Formulação Matemática: Parâmetros Determinísticos}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Parâmetros Econômicos (Redenção-CE)}
+        \begin{itemize}
+          \item $c_j$: preço por $100\text{ g}$ crus (ex.: arroz parb. $\text{R\$ } 0{,}64$; feijão $\text{R\$ } 0{,}88$; sobrecoxa $\text{R\$ } 1{,}85$; peito $\text{R\$ } 2{,}35$; patinho $\text{R\$ } 3{,}95$).
+          \item $c^{\text{ag}} = \text{R\$ } 0{,}05/\text{L}$ (água filtrada).
+          \item $c^{\text{crea}} = \text{R\$ } 0{,}50/\text{dose}$ e $c^{\text{caf}} = \text{R\$ } 0{,}35/\text{dose}$.
+          \item $c^{\text{em}} = \text{R\$ } 13{,}50/\text{ref}$ (emergência cantina/RU).
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Parâmetros Técnicos e Físicos}
+        \begin{itemize}
+          \item $a_j^k$: teor do nutriente $k$ por $100\text{ g}$ crus ($k \in \{\text{kcal}, \text{prot}, \text{carb}, \text{gord}, \text{fib}, \text{sod}, \text{sat}, \text{ag}\}$).
+          \item $\text{FC}_j$: fator de cocção.
+          \item $t_j^{\text{cafe}}$: tempo matinal de preparo ($\text{min}/100\text{ g}$).
+          \item $L_{k,d}^{\min}, L_{k,d}^{\max}$: metas de ciclagem diária.
+          \item Capacidades: $15{,}0$ (pote almoço), $18{,}0$ (tupperware jantar), $G_{\max} = 33{,}0$ (geladeira $3{,}3\text{ L}$).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: VARIÁVEIS DE DECISÃO E FUNÇÃO OBJETIVO
+% ==============================================================================
+\begin{frame}{Modelo PL: Variáveis de Decisão e Função Objetivo}
+  \begin{block}{Variáveis de Decisão Contínuas ($\ge 0$)}
+    \begin{itemize}
+      \item $x_{j,d,r} \ge 0$: consumo em $100\text{ g}$ crus ($j \in J, d \in D, r \in \mathcal{M}_j$; $x_{\text{aveia},d,r} \le 1{,}0$);
+      \item $p^{\text{dom}}_j, p^{\text{qua}}_j, f^{\text{dom}}_j \ge 0$: preparo em lote Dom ($D_1$), Qua ($D_2$) e fresco no Dom ($j \in J_{\text{lote}}$);
+      \item $w^{\text{sob}}_j \ge 0$: sobra/desperdício semanal de preparo em lote;
+      \item $a_d \in [0, 10]$ (água livre em L), $\text{crea}_d, \text{caf}_d \in [0, 1]$ (opcionais), $e_d \in [0, 2]$ (emergência RU/cantina).
+    \end{itemize}
+  \end{block}
+  \begin{block}{Função Objetivo Linear (Minimização do Custo Semanal)}
+    \[
+      \min Z_{\text{PL}} = \sum_{j \in J}\sum_{d \in D}\sum_{r \in \mathcal{M}_j} c_j x_{j,d,r}
+      + \sum_{j \in J_{\text{lote}}} c_j w^{\text{sob}}_j
+      + \sum_{d \in D}\left(c^{\text{ag}} a_d + c^{\text{crea}}\text{crea}_d + c^{\text{caf}}\text{caf}_d + c^{\text{em}} e_d\right)
+    \]
+  \end{block}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: RESTRIÇÕES NUTRICIONAIS E SAÚDE
+% ==============================================================================
+\begin{frame}{Modelo PL: Restrições Nutricionais, Saúde e Hidratação}
+  \begin{block}{Energia e Macronutrientes com Ciclagem ($\forall d \in D$)}
+    \[
+      L^{\min}_{k,d} \le \sum_{j \in J}\sum_{r \in \mathcal{M}_j} a^k_j x_{j,d,r} + a^k_{\text{em}} e_d \le L^{\max}_{k,d}, \quad k \in \{\text{kcal}, \text{prot}, \text{carb}, \text{gord}\}
+    \]
+  \end{block}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Saúde e Hidratação ($\forall d \in D$)}
+        \begin{itemize}
+          \item Fibras: $\sum a^{\text{fib}}_j x_{j,d,r} + 8 e_d \ge 28\text{ g}$
+          \item Sódio: $\sum a^{\text{sod}}_j x_{j,d,r} + 750 e_d \le 2.300\text{ mg}$
+          \item Gord. Saturada: $\sum a^{\text{sat}}_j x_{j,d,r} + 4{,}5 e_d \le 22\text{ g}$
+          \item Água Total: $\sum a^{\text{ag}}_j x_{j,d,r} + 300 e_d + 1000 a_d \ge 3.000\text{ mL}$
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Limites Diários e Marmita do Almoço}
+        \begin{itemize}
+          \item Ovos: $\sum_r x_{\text{ovo},d,r} \le 1{,}0$ ($\le 2\text{ ovos/dia}$)
+          \item Almoço: $\text{Prot}_{\text{total}} \ge 35\text{ g}$ e $\text{Prot}_{\text{animal}} \ge 20\text{ g}$
+          \item Pisos calóricos: Café $\ge 350\text{ kcal}$ | Lanche $\ge 200\text{ kcal}$
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: RESTRIÇÕES CULINÁRIAS E POTES
+% ==============================================================================
+\begin{frame}{Modelo PL: Refeições, Culinária e Capacidade dos Potes}
+  \begin{itemize}
+    \item \textbf{Café da Manhã Rápido ($\le 10\text{ min}$):} $\sum_{j \in J} t^{\text{cafe}}_j x_{j,d,\text{cafe}} \le 10{,}0$.
+    \item \textbf{Proporção Feijão vs. Arroz Cozido ($40\%$ a $100\%$):}
+      \[
+        0{,}40 \sum_{j \in \{\text{arroz\_bco},\text{arroz\_parb}\}}\sum_r \text{FC}_j x_{j,d,r} \le \sum_r \text{FC}_{\text{feijão}} x_{\text{feijão},d,r} \le 1{,}00 \sum_{j \in \{\text{arroz\_bco},\text{arroz\_parb}\}}\sum_r \text{FC}_j x_{j,d,r}
+      \]
+    \item \textbf{Óleo de Soja ($10$ a $30\text{ g}$ por kg de carnes/ovos):}
+      \[
+        0{,}01 \sum_{j \in J_{\text{prot}}}\sum_r x_{j,d,r} \le \sum_r x_{\text{óleo},d,r} \le 0{,}03 \sum_{j \in J_{\text{prot}}}\sum_r x_{j,d,r}
+      \]
+    \item \textbf{Variedade Mínima Diária:} Frutas $\ge 150\text{ g/dia}$; Vegetais $\ge 150\text{ g/dia}$.
+    \item \textbf{Capacidade dos Recipientes Individuais:}
+      Almoço $\sum_j \text{FC}_j x_{j,d,\text{almoco}} \le 15{,}0$ ($1{,}5\text{ L}$); Jantar $\sum_j \text{FC}_j x_{j,d,\text{jantar}} \le 18{,}0$ ($1{,}8\text{ L}$).
+  \end{itemize}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: BALANÇO DE LOTE E GELADEIRA
+% ==============================================================================
+\begin{frame}{Modelo PL: Balanço de Lote, Validade e Geladeira ($3{,}3\text{ L}$)}
+  \begin{block}{Balanço por Janelas de Validade ($\forall j \in J_{\text{lote}}$)}
+    \[
+      p^{\text{dom}}_j \ge \sum_{d \in D_1}\sum_r x_{j,d,r}, \qquad
+      p^{\text{qua}}_j \ge \sum_{d \in D_2}\sum_r x_{j,d,r}, \qquad
+      f^{\text{dom}}_j \ge \sum_r x_{j,6,r}
+    \]
+    \[
+      w^{\text{sob}}_j = \left(p^{\text{dom}}_j - \sum_{d \in D_1}\sum_r x_{j,d,r}\right) + \left(p^{\text{qua}}_j - \sum_{d \in D_2}\sum_r x_{j,d,r}\right) + \left(f^{\text{dom}}_j - \sum_r x_{j,6,r}\right)
+    \]
+    \small Garantia de conservação: nenhum alimento preparado permanece mais de 3 dias refrigerado.
+  \end{block}
+  \begin{block}{Capacidade Física da Geladeira ($3{,}3\text{ L} = 3.300\text{ g}$ cozidos)}
+    \[
+      \sum_{j \in J_{\text{lote}}} \text{FC}_j \, p^{\text{dom}}_j \le 33{,}0, \qquad
+      \sum_{j \in J_{\text{lote}}} \text{FC}_j \, p^{\text{qua}}_j \le 33{,}0
+    \]
+  \end{block}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: MATRIZ ESPARSA
+% ==============================================================================
+\begin{frame}{Estrutura Matricial e Esparsidade da Matriz Tecnológica $A$}
+  \begin{center}
+        \includegraphics[width=0.76\textwidth]{./figures/fig1_matriz_esparsa.png}
+  \end{center}
+  \small \textbf{Destaque Computacional:} Estrutura quase bloco-diagonal (7 blocos diários + acoplamento do lote/geladeira; $398$ colunas = $166$ originais + $232$ folgas/excessos). Armazenamento $O(\text{nnz})$ e \textbf{Fatoração LU Esparsa} da base $B$.
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: FORMA PADRÃO
+% ==============================================================================
+% \begin{frame}{Conversão à Forma Padrão: Folga (*Slack*) e Excesso (*Surplus*)}
+%   \begin{block}{Conversão Matricial para o Simplex}
+%     \[
+%       \min c^T x \quad \text{s.a.} \quad \tilde{A}\tilde{x} = b, \quad \tilde{x} \ge 0
+%     \]
+%   \end{block}
+%   \begin{columns}[T]
+%     \begin{column}{0.48\textwidth}
+%       \begin{block}{Variáveis de Folga ($s_i \ge 0$, para $\le$)}
+%         \begin{itemize}
+%           \item $\sum a_{ij} x_j + s_i = b_i$.
+%           \item $s^{\text{gel}}_1$: gramas livres na geladeira no Domingo.
+%           \item $s^{\text{sod}}_d$: mg de sódio abaixo de $2.300\text{ mg}$.
+%           \item $s^{\text{kcal}}_d$: kcal restantes até o teto diário.
+%         \end{itemize}
+%       \end{block}
+%     \end{column}
+%     \begin{column}{0.48\textwidth}
+%       \begin{block}{Variáveis de Excesso ($e^{\text{exc}}_i \ge 0$, para $\ge$)}
+%         \begin{itemize}
+%           \item $\sum a_{ij} x_j - e^{\text{exc}}_i = b_i$.
+%           \item $e^{\text{fib}}_d$: gramas de fibra acima de $28\text{ g}$.
+%           \item $e^{\text{prot}}_d$: gramas de proteína acima de $135\text{ g}$.
+%           \item $e^{\text{ag}}_d$: mL de água acima de $3.000\text{ mL}$.
+%         \end{itemize}
+%       \end{block}
+%     \end{column}
+%   \end{columns}
+% \end{frame}
+
+% ==============================================================================
+% SLIDE 13: GEOMETRIA E TEOREMA FUNDAMENTAL
+% ==============================================================================
+% \begin{frame}{Geometria da PL: Politopo Convexo e Teorema Fundamental}
+%   \begin{block}{Região Viável como Politopo Convexo}
+%     \begin{itemize}
+%       \item A interseção dos 232 semiespaços lineares em $\mathbb{R}^{398}$ define um \textbf{politopo convexo}.
+%       \item \textbf{Convexidade:} qualquer combinação convexa $\alpha x^{(1)} + (1-\alpha) x^{(2)}$ ($\alpha \in [0,1]$) de duas dietas viáveis é também viável.
+%     \end{itemize}
+%   \end{block}
+%   \begin{block}{Teorema Fundamental da Programação Linear}
+%     \begin{itemize}
+%       \item Se um problema de PL possui região viável não-vazia e solução ótima finita, então \textbf{pelo menos um vértice (ponto extremo)} do politopo é solução ótima.
+%       \item \textbf{Correspondência Algébrica:} vértices $\longleftrightarrow$ \textbf{Soluções Básicas Viáveis (SBVs)}, onde no máximo $m = 232$ variáveis são positivas e $n-m$ variáveis não-básicas são zeradas.
+%     \end{itemize}
+%   \end{block}
+% \end{frame}
+
+% ==============================================================================
+% SLIDE 14: FUNDAMENTOS DO MÉTODO SIMPLEX
+% ==============================================================================
+% \begin{frame}{Fundamentos do Método Simplex e Casos Especiais}
+%   \begin{block}{Partição $[B \mid N]$ e Critério de Otimalidade}
+%     \begin{itemize}
+%       \item Base $B$ ($232 \times 232$) invertível: $x_B = B^{-1}b \ge 0$ e $x_N = 0$.
+%       \item \textbf{Custos Reduzidos:} $\bar{c}_j = c_j - c_B^T B^{-1} A_j$.
+%       \item Na minimização: se $\exists \, \bar{c}_j < 0$, $x_j$ entra na base; se $\forall j \in N, \, \bar{c}_j \ge 0$, \textbf{ótimo global!}
+%     \end{itemize}
+%   \end{block}
+%   \begin{columns}[T]
+%     \begin{column}{0.48\textwidth}
+%       \begin{block}{Viabilidade (Saída da Base)}
+%         \textbf{Teste da Razão Mínima:}
+%         \[
+%           \theta^* = \min \left\{ \frac{\bar{b}_i}{\bar{a}_{ij}} \;:\; \bar{a}_{ij} > 0 \right\}
+%         \]
+%       \end{block}
+%     \end{column}
+%     \begin{column}{0.48\textwidth}
+%       \begin{block}{Casos Especiais Diagnosticados}
+%         \begin{itemize}
+%           \item \textbf{Inviabilidade:} Fase I (ex.: teto $\le \text{R\$ } 85$).
+%           \item \textbf{Degeneração:} alguma variável básica $= 0$.
+%           \item \textbf{Ótimas Alternativas:} $\bar{c}_j = 0$ p/ $x_j \in N$.
+%         \end{itemize}
+%       \end{block}
+%     \end{column}
+%   \end{columns}
+% \end{frame}
+
+% ==============================================================================
+% SLIDE 15: RESULTADOS DO MODELO PL
+% ==============================================================================
+\begin{frame}{Resultados do PL: Base Ótima ($Z^* = \text{R\$ } 88{,}97$) e Cardápio}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth]{./figures/fig2_cardapio_macros.png}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Base Ótima (7 Alimentos / Sem)}
+        \footnotesize
+        \begin{itemize}
+          \item Sobrecoxa s/ pele: $2.996{,}2\text{ g}$ (R\$ 55,43)
+          \item Cuscuz (flocão): $1.753{,}3\text{ g}$ (R\$ 8,07)
+          \item Feijão mulatinho: $958{,}3\text{ g}$ (R\$ 8,43)
+          \item Arroz parboilizado: $920{,}0\text{ g}$ (R\$ 5,89)
+          \item Mamão / Abóbora: $1.050\text{ g}$ cada (R\$ 9,77)
+          \item Óleo de soja: $58{,}6\text{ g}$ (R\$ 0,56) + água
+        \end{itemize}
+        \textbf{Total:} \textbf{R\$ 88,97/sem} (R\$ 12,71/dia) em $0{,}08\text{ s}$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16: PROBLEMA DUAL
+% ==============================================================================
+\begin{frame}{Formulação Explícita do Problema Dual}
+  \begin{block}{Par Primal–Dual}
+    \begin{align*}
+      \text{(Primal)} \quad & \min_{x \ge 0} \; c^T x \quad \text{s.a.} \quad A_{\ge} x \ge b_{\ge}, \quad A_{\le} x \le b_{\le} \\
+      \text{(Dual)} \quad   & \max \; b_{\ge}^T \lambda^{\ge} + b_{\le}^T \lambda^{\le} \quad \text{s.a.} \quad A_{\ge}^T \lambda^{\ge} + A_{\le}^T \lambda^{\le} \le c, \quad \lambda^{\ge} \ge 0, \quad \lambda^{\le} \le 0
+    \end{align*}
+  \end{block}
+  \begin{block}{Interpretação Econômica das Variáveis Duais ($\lambda_i$ = Preço-Sombra)}
+    \[
+      \sum_{k} a_j^k \lambda^k_d + \text{FC}_j \lambda^{\text{gel}}_{\text{ciclo}(d)} + \dots \le c_j
+    \]
+    Nenhum alimento entra na dieta se seu custo de mercado $c_j$ superar o valor econômico marginal imputado aos nutrientes e ao espaço de geladeira que ele entrega.
+  \end{block}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 17: DUALIDADE FORTE E FOLGAS COMPLEMENTARES
+% ==============================================================================
+\begin{frame}{Dualidade Forte e Folgas Complementares ($\lambda_i^* s_i^* = 0$)}
+  \begin{center}
+    \textbf{Teorema da Dualidade Forte:} $Z_{\text{Primal}}^* = c^T x^* = b^T \lambda^* = Z_{\text{Dual}}^* = \text{R\$ } 88{,}97/\text{semana}$
+  \end{center}
+  \vspace{0.2cm}
+  \footnotesize
+  \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Restrição} & \textbf{Realizado vs. Meta} & \textbf{Folga ($s_i^*$)} & \textbf{Preço-Sombra ($\lambda_i^*$)} & \textbf{Status} \\
+    \midrule
+    Energia (kcal) & $2.835 \in [2.750, 3.000]$ & $+85 / +165$ & $0{,}0000$ & Folga Estrita \\
+    Sódio / Sat. / Fibras & $392\text{ mg} / 13{,}8\text{ g} / 43\text{ g}$ & $> 0$ & $0{,}0000$ & Folga Estrita \\
+    Potes Almoço / Jantar & $265\text{ g} \le 1500$ / $1127\text{ g} \le 1800$ & $> 0$ & $0{,}0000$ & Folga Estrita \\
+    \textbf{Proteína mínima} & $135{,}0 = 135\text{ g}$ & \textbf{0} & \textbf{$+0{,}1077\text{ R\$/g/dia}$} & \textbf{Ativa (Binding)} \\
+    \textbf{Gordura mínima} & $55{,}0 = 55\text{ g}$ & \textbf{0} & \textbf{$+0{,}0095\text{ R\$/g/dia}$} & \textbf{Ativa (Binding)} \\
+    \textbf{Carboidrato máximo} & $450{,}0 = 450\text{ g}$ & \textbf{0} & \textbf{$-0{,}0043\text{ R\$/g/dia}$} & \textbf{Ativa (Binding)} \\
+    \textbf{Geladeira (Dom / Qua)} & $3.300 = 3.300\text{ g}$ & \textbf{0} & \textbf{$-0{,}1876\text{ R\$/100g}$} & \textbf{Ativa (Binding)} \\
+    \textbf{Razão Feijão/Arroz máx.} & $1{,}00 = 1{,}00$ & \textbf{0} & \textbf{$-0{,}2387\text{ R\$/100g}$} & \textbf{Ativa (Binding)} \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 18: ANÁLISE DE SENSIBILIDADE
+% ==============================================================================
+\begin{frame}{Análise de Sensibilidade e Pós-Otimização}
+  \begin{center}
+    \includegraphics[width=0.96\textwidth]{./figures/fig4_sensibilidade_curvas.png}
+  \end{center}
+  \footnotesize
+  \textbf{Destaques:} $+10\text{ g/dia}$ de proteína custa \textbf{+R\$ 7,54/sem}; $+1\text{ L}$ de geladeira economiza \textbf{R\$ 3,75/sem} até $3{,}81\text{ L}$; Patinho (custo reduzido $= 17{,}01$) entra se $\le \text{R\$ } 22{,}49/\text{kg}$; Ovo e Peito entram se Sobrecoxa $\ge \text{R\$ } 19{,}98/\text{kg}$.
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19: CENÁRIOS PARAMÉTRICOS
+% ==============================================================================
+\begin{frame}{Cenários Paramétricos no Modelo PL e Teste de Inviabilidade}
+  \begin{center}
+    \includegraphics[width=0.88\textwidth]{./figures/fig5_cenarios_parametricos.png}
+  \end{center}
+  \footnotesize
+  \textbf{C2 (Provas/AF):} sem lote de Quarta, ativa $5{,}19$ refeições RU/cantina (R\$ 138,42). \textbf{C6 ($\le \text{R\$ } 85$):} Simplex Fase I comprova \textbf{inviabilidade}.
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20: CONCLUSÕES
+% ==============================================================================
+\begin{frame}{Conclusões, Limitações do PL e Trabalhos Futuros}
+  \begin{block}{Síntese Teórica e Prática}
+    \begin{itemize}
+      \item Arco completo de \textbf{Stigler/Dantzig (1945–1947)} ao \textbf{Python/PuLP} em $0{,}08\text{ s}$.
+      \item O Modelo PL revelou o piso teórico (\textbf{R\$ 88,97/sem}), a esparsidade ($5{,}30\%$), os preços-sombra da proteína e da geladeira, e os limiares de substituição via custos reduzidos.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Limitações do Modelo Contínuo e Trabalhos Futuros}
+    \begin{itemize}
+      \item \textbf{Limitações:} fracionamento exato ($58{,}6\text{ g}$ de óleo) e concentração em uma única proteína animal (sobrecoxa).
+      \item \textbf{Trabalhos Futuros:} coleta de preços locais nos mercantis de Redenção-CE, integração com o cardápio do RU da UNILAB e extensão discreta para embalagens fechadas.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\end{document}
